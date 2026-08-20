@@ -17,4 +17,4 @@ User-agent: DotBot
 Disallow: /
 
 # Sitemap
-Sitemap: https://purushothaman-portfolio.vercel.app/sitemap.xml
+Sitemap: https://purushothaman-portfolio-de72.vercel.app/sitemap.xml
