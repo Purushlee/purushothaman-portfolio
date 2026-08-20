@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root, .dark {
+  --background: 120 20% 5%; /* #0a0f0a */
+  --foreground: 120 100% 89%; /* #c8ffc8 */
+  --border: 135 100% 15%; 
+  --input: 135 100% 15%;
+  --ring: 135 100% 50%; /* #00ff41 */
+
+  --card: 120 100% 4%; /* ~rgba(0, 20, 0, 0.8) conceptually, handled via opacity utilities */
+  --card-foreground: 0 0% 88%; /* #e0e0e0 */
+  --card-border: 135 100% 20%;
+
+  --popover: 120 100% 4%;
+  --popover-foreground: 120 100% 89%;
+  --popover-border: 135 100% 20%;
+
+  --primary: 135 100% 50%; /* #00ff41 */
+  --primary-foreground: 120 100% 4%;
+
+  --secondary: 190 100% 42%; /* #00b4d8 */
+  --secondary-foreground: 120 100% 4%;
+
+  --muted: 120 50% 10%;
+  --muted-foreground: 120 50% 60%;
+
+  --accent: 135 100% 50%;
+  --accent-foreground: 120 100% 4%;
+
+  --destructive: 0 100% 62%; /* #ff3b3b */
+  --destructive-foreground: 0 0% 100%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-primary-foreground;
+  }
+
+  ::selection {
+    @apply bg-primary text-black;
+  }
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--color-destructive);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+  }
+  
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--color-secondary);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 86px, 0); }
+    5% { clip: rect(69px, 9999px, 75px, 0); }
+    10% { clip: rect(41px, 9999px, 46px, 0); }
+    15% { clip: rect(98px, 9999px, 12px, 0); }
+    20% { clip: rect(31px, 9999px, 60px, 0); }
+    25% { clip: rect(55px, 9999px, 88px, 0); }
+    30% { clip: rect(9px, 9999px, 16px, 0); }
+    35% { clip: rect(66px, 9999px, 42px, 0); }
+    40% { clip: rect(70px, 9999px, 3px, 0); }
+    45% { clip: rect(11px, 9999px, 20px, 0); }
+    50% { clip: rect(51px, 9999px, 50px, 0); }
+    55% { clip: rect(82px, 9999px, 24px, 0); }
+    60% { clip: rect(19px, 9999px, 77px, 0); }
+    65% { clip: rect(81px, 9999px, 39px, 0); }
+    70% { clip: rect(38px, 9999px, 43px, 0); }
+    75% { clip: rect(97px, 9999px, 13px, 0); }
+    80% { clip: rect(36px, 9999px, 51px, 0); }
+    85% { clip: rect(52px, 9999px, 76px, 0); }
+    90% { clip: rect(14px, 9999px, 92px, 0); }
+    95% { clip: rect(90px, 9999px, 5px, 0); }
+    100% { clip: rect(61px, 9999px, 90px, 0); }
+  }
+
+  @keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    5% { clip: rect(52px, 9999px, 74px, 0); }
+    10% { clip: rect(79px, 9999px, 85px, 0); }
+    15% { clip: rect(75px, 9999px, 5px, 0); }
+    20% { clip: rect(67px, 9999px, 61px, 0); }
+    25% { clip: rect(14px, 9999px, 79px, 0); }
+    30% { clip: rect(1px, 9999px, 66px, 0); }
+    35% { clip: rect(86px, 9999px, 30px, 0); }
+    40% { clip: rect(23px, 9999px, 98px, 0); }
+    45% { clip: rect(85px, 9999px, 72px, 0); }
+    50% { clip: rect(71px, 9999px, 75px, 0); }
+    55% { clip: rect(2px, 9999px, 48px, 0); }
+    60% { clip: rect(30px, 9999px, 16px, 0); }
+    65% { clip: rect(59px, 9999px, 50px, 0); }
+    70% { clip: rect(41px, 9999px, 62px, 0); }
+    75% { clip: rect(2px, 9999px, 82px, 0); }
+    80% { clip: rect(47px, 9999px, 73px, 0); }
+    85% { clip: rect(3px, 9999px, 27px, 0); }
+    90% { clip: rect(26px, 9999px, 55px, 0); }
+    95% { clip: rect(42px, 9999px, 97px, 0); }
+    100% { clip: rect(38px, 9999px, 49px, 0); }
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    position: fixed;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(0, 255, 65, 0) 0%, rgba(0, 255, 65, 0.1) 50%, rgba(0, 255, 65, 0) 100%);
+    opacity: 0.1;
+    animation: scanline 8s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { top: -100px; }
+    100% { top: 100%; }
+  }
+
+  .blinking-cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1em;
+    background-color: var(--color-primary);
+    animation: blink 1s step-end infinite;
+    vertical-align: bottom;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}

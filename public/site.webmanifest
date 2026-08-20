@@ -1,0 +1,20 @@
+{
+  "name": "Purushothaman S",
+  "short_name": "Purushothaman",
+  "description": "Cybersecurity Analyst & Penetration Tester — CompTIA Security+ certified professional from Chennai, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1a0a",
+  "theme_color": "#00ff41",
+  "orientation": "any",
+  "lang": "en-IN",
+  "categories": ["portfolio", "technology", "cybersecurity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
